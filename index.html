@@ -20,6 +20,11 @@ header p{margin:6px 0 0;color:#c4cbe0}
 input,select,button{font:inherit;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:9px 11px}
 button{cursor:pointer;font-weight:600}:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
 summary{cursor:pointer}
+.upcoming .fight{background:linear-gradient(145deg,rgba(255,255,255,.11),rgba(255,255,255,.04));border:1px solid var(--line);border-radius:10px;padding:10px 14px;margin-bottom:8px;font-size:.9rem;display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 10px}
+.upcoming .fight>strong{font-size:1.05rem;flex:1;min-width:0}.upcoming .count{font-weight:700;color:#f2c14e}.upcoming .fight>div{width:100%}
+.form{display:flex;align-items:center;gap:5px;margin:8px 0}.form small{opacity:.7;margin-right:3px}
+.form b{width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font-size:.72rem;color:#fff}
+.form .W{background:#1f8a47}.form .L{background:#c0392b}.form .D{background:#6b7280}
 .last5{clear:both;font-size:.9rem;margin:8px 0}.last5>summary{font-weight:600}.last5>div{padding:4px 0;border-top:1px solid var(--line)}
 #adder{margin:14px 0;background:var(--card);border-radius:12px;padding:0 14px}#adder>summary{padding:13px 0;font-weight:600}
 form{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;padding-bottom:14px}
@@ -114,6 +119,28 @@ $("record").onchange=e=>e.target.value=withKOs(e.target.value);
 $("record").placeholder="e.g. 20-1-0 14";
 function reset(){editing=null;$("form").reset();submit.textContent="Add fighter";$("addlabel").textContent="Add a fighter";$("adder").open=false}
 function el(tag,text){const e=document.createElement(tag);e.textContent=text;return e}
+function upcoming(rows,today){
+ const seen=new Set(),s=document.createElement("section");s.className="upcoming";s.append(el("h2","Upcoming fights"));
+ for(const [,f] of rows){
+  if(!f.date||f.date<today)continue;
+  const [first,...venue]=(f.opp||"").split(",").map(t=>t.trim());
+  const other=first&&!/TBA/i.test(first)?first:"Opponent TBA";
+  const k=f.date+(other==="Opponent TBA"?f.name:[f.name,other].sort().join("|"));
+  if(seen.has(k))continue;seen.add(k);
+  const n=Math.round((Date.parse(f.date)-Date.parse(today))/864e5),d=document.createElement("div");d.className="fight";
+  const day=new Date(f.date+"T12:00:00").toLocaleDateString("en-US",{month:"short",day:"numeric",year:"numeric"});
+  d.append(el("strong",f.name+" vs "+other),el("span",n===0?"Today":n+(n===1?" day":" days")));d.lastChild.className="count";
+  d.append(el("div",[day,venue.join(", ")].filter(Boolean).join(" · ")));
+  if(f.odds)d.append(el("div","Odds: "+f.odds));
+  s.append(d)}
+ return seen.size?s:""}
+function formDots(last5){
+ const r=(last5||"").split("; ").filter(t=>/^[WLD] /.test(t));if(!r.length)return"";
+ const p=document.createElement("div");p.className="form";p.setAttribute("role","img");
+ p.setAttribute("aria-label","Recent form, newest first: "+r.map(t=>({W:"win",L:"loss",D:"draw"})[t[0]]).join(", "));
+ p.append(el("small","Form (newest first)"));
+ for(const t of r){const b=el("b",t[0]);b.className=t[0];b.title=t;p.append(b)}
+ return p}
 function render(){
  const today=new Date().toLocaleDateString("en-CA");
  const key=f=>f.date>=today?f.date:"9999";
@@ -128,9 +155,9 @@ function render(){
   if(/\b(?:Ring|WBC|IBF|WBO|WBA)\s+C\b/i.test(f.rank||""))a.className="champ";
   const rank=el("p",f.rank||"Unranked"),nx=el("p",next);rank.className="rank";nx.className="next";if(f.photo&&col){const img=document.createElement("img");img.className="photo";img.alt="Photo of "+f.name;img.src=f.photo;img.loading="lazy";a.append(img)}
   const flag=flagFor(f.country);if(flag)a.append(flag);
-  a.append(el("h3",f.name),rank,el("p","Record: "+(withKOs(f.record)||"not set")),nx);if(f.odds&&!(f.date&&f.date<today))nx.append(el("div","Odds: "+f.odds));if(f.last5){const d=document.createElement("details");d.className="last5";d.append(el("summary","Last 5 fights"));for(const t of f.last5.split("; "))d.append(el("div",t==="(incomplete)"?"Other recent fights not confirmed":t));a.append(d)}if(canEdit)a.append(edit,del);
+  a.append(el("h3",f.name),rank,el("p","Record: "+(withKOs(f.record)||"not set")),formDots(f.last5),nx);if(f.odds&&!(f.date&&f.date<today))nx.append(el("div","Odds: "+f.odds));if(f.last5){const d=document.createElement("details");d.className="last5";d.append(el("summary","Last 5 fights"));for(const t of f.last5.split("; "))d.append(el("div",t==="(incomplete)"?"Other recent fights not confirmed":t));a.append(d)}if(canEdit)a.append(edit,del);
   return a};
- $("list").replaceChildren(...[["","Ranked fighters","No ranked fighters yet."],["fav","Unranked favourites","No unranked favourites yet."]].map(([g,title,empty])=>{
+ $("list").replaceChildren(upcoming(rows,today),...[["","Ranked fighters","No ranked fighters yet."],["fav","Unranked favourites","No unranked favourites yet."]].map(([g,title,empty])=>{
   const s=document.createElement("section"),mine=rows.filter(([,f])=>(f.group||"")===g);
   const order=d=>{const i=DIVS.indexOf(d);return i<0?DIVS.length:i};
   const divs=[...new Set(mine.map(([,f])=>divOf(f)))].sort((a,b)=>order(a)-order(b));
