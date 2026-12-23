@@ -60,6 +60,7 @@ form button{background:rgba(255,255,255,.9);color:#000}
 article p.title-label{display:inline-block;margin:4px 0 6px;padding:3px 10px;border-radius:999px;background:#f5cc55;color:#1d1605;font-weight:700;font-size:.85rem}
 article p.title-label.silver{background:#cfd6de;color:#12151a}
 article.silver{--corner:#cfd6de;background:linear-gradient(145deg,rgba(74,82,94,.96),rgba(28,32,40,.96));border:1px solid rgba(207,214,222,.85);border-left:4px solid var(--corner);box-shadow:0 0 16px rgba(207,214,222,.3)}article.silver h3,article.silver .rank{color:#eef2f7}
+details.div>p{margin:8px 0 0;padding:12px 16px;border-radius:12px;background:rgba(18,18,26,.93)}
 #status:empty{display:none}
 #tools{display:flex;gap:10px;margin-top:10px}#tools label{flex:1;min-width:0;font-size:.8rem;opacity:1}#tools select{display:block;width:100%;box-sizing:border-box;margin-top:4px;padding:10px;font:inherit;font-size:16px;color:inherit;background:rgba(18,18,26,.93);border:1px solid var(--line);border-radius:10px}#tools option,#tools optgroup{background:#12121a;color:#fff}
 #updated{font-size:.8rem;opacity:.7;margin:4px 0 0}
@@ -106,6 +107,9 @@ const FLAGS={
  "Poland":H("#fff","#dc143c"),
  "Puerto Rico":H("#ed0000","#fff","#ed0000","#fff","#ed0000")+'<path fill="#0050f0" d="M0 0L35 20L0 40z"/>'+star(12,20,6,"#fff"),
  "Russia":H("#fff","#0039a6","#d52b1e"),
+ "Argentina":H("#74acdf","#fff","#74acdf")+'<circle cx="30" cy="20" r="4.5" fill="#f6b40e"/>',
+ "South Africa":R(0,0,60,20,"#de3831")+R(0,20,60,20,"#002395")+'<path d="M0 0L30 20L0 40M30 20H60" fill="none" stroke="#fff" stroke-width="13.3"/><path d="M0 0L30 20L0 40M30 20H60" fill="none" stroke="#007a4d" stroke-width="8"/><path d="M0 6.7L20 20L0 33.3z" fill="#000" stroke="#ffb612" stroke-width="2.7"/>',
+ "Sweden":R(0,0,60,40,"#006aa7")+R(18,0,8,40,"#fecc00")+R(0,16,60,8,"#fecc00"),
  "Ukraine":H("#0057b7","#ffd700"),
  "United Kingdom":jack(60,40),
  "USA":H(...Array.from({length:13},(_,i)=>i%2?"#fff":"#b22234"))+R(0,0,28,21.5,"#3c3b6e")+Array.from({length:9},(_,r)=>Array.from({length:r%2?5:6},(_,c)=>star((2*c+1+r%2)*28/12,(r+1)*2.15,1.15,"#fff")).join("")).join(""),
@@ -211,11 +215,11 @@ function render(){
  $("list").replaceChildren(active?(shown.length?"":el("p","No fighters match.")):upcoming(rows,today),...[["","Ranked fighters","No ranked fighters yet."],["fav","Unranked favourites","No unranked favourites yet."]].filter(([g])=>!active||shown.some(([,f])=>(f.group||"")===g)).map(([g,title,empty])=>{
   const s=document.createElement("section"),mine=shown.filter(([,f])=>(f.group||"")===g);
   const order=d=>{const i=DIVS.indexOf(d);return i<0?DIVS.length:i};
-  const divs=[...new Set(mine.map(([,f])=>divOf(f)))].sort((a,b)=>order(a)-order(b));
+  const divs=[...new Set((active?mine:rows).map(([,f])=>divOf(f)))].sort((a,b)=>order(a)-order(b));
   s.append(el("h2",title),...(mine.length?divs.map(d=>{
    const box=document.createElement("details"),inside=mine.filter(([,f])=>divOf(f)===d),key=g+"|"+d;
    box.className="div";box.open=active||opened.has(key);box.ontoggle=()=>active?0:box.open?opened.add(key):opened.delete(key);
-   box.append(el("summary",(d||"No division")+" ("+inside.length+")"),...inside.map(card));return box}):[el("p",empty)]));return s}))
+   box.append(el("summary",(d||"No division")+" ("+inside.length+")"),...(inside.length?inside.map(card):[el("p","None yet.")]));return box}):[el("p",empty)]));return s}))
 }
 // Clears a plain backdrop by flood filling inward from the top and side edges.
 async function cutOut(file){
