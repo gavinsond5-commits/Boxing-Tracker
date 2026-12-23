@@ -20,6 +20,7 @@ header p{margin:6px 0 0;color:#c4cbe0}
 input,select,button{font:inherit;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:9px 11px}
 button{cursor:pointer;font-weight:600}:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
 summary{cursor:pointer}
+.upcoming .tape{width:100%;margin-top:6px}.tape>summary{font-weight:600}.tape table{width:100%;border-collapse:collapse;table-layout:fixed;text-align:center;margin-top:6px}.tape td,.tape th{padding:6px 3px;border-top:1px solid var(--line);overflow-wrap:anywhere}.tape td:nth-child(2){opacity:.65;font-size:.8rem;width:22%}.tape th:nth-child(2){width:22%}
 .upcoming .fight.title{background:linear-gradient(145deg,rgba(242,193,78,.36),rgba(242,193,78,.1));border-color:#f2c14e;box-shadow:0 0 16px rgba(242,193,78,.3)}.upcoming .title>strong,.upcoming .belt{color:#ffd66b}.upcoming .belt{font-weight:700}
 #search{display:block;width:100%;box-sizing:border-box;margin:14px 0 0;padding:12px 14px;font:inherit;font-size:16px;color:inherit;background:linear-gradient(145deg,rgba(255,255,255,.11),rgba(255,255,255,.04));border:1px solid var(--line);border-radius:10px}
 .upcoming{margin-top:18px}.upcoming .fight{background:linear-gradient(145deg,rgba(255,255,255,.11),rgba(255,255,255,.04));border:1px solid var(--line);border-radius:10px;padding:10px 14px;margin-bottom:8px;font-size:.9rem;display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 10px}
@@ -124,6 +125,18 @@ $("record").placeholder="e.g. 20-1-0 14";
 function reset(){editing=null;$("form").reset();submit.textContent="Add fighter";$("addlabel").textContent="Add a fighter";$("adder").open=false}
 function el(tag,text){const e=document.createElement(tag);e.textContent=text;return e}
 let upOpen=false;
+const tapeOpen=new Set();
+function tale(f,o,other,k,today){
+ if(!f.tape)return"";
+ const read=t=>{const [born,height,reach,stance,record]=(t||"").split("|");let age="";
+  if(born){age=+today.slice(0,4)-+born.slice(0,4)-(today.slice(5)<born.slice(5)?1:0)}return{born,height,reach,stance,record,age}};
+ const a=read(f.tape),b=read(o?o.tape:f.oppTape),rec=withKOs(f.record),orec=o?withKOs(o.record):b.record;
+ const d=document.createElement("details"),t=document.createElement("table");d.className="tape";d.open=tapeOpen.has(k);
+ d.ontoggle=()=>d.open?tapeOpen.add(k):tapeOpen.delete(k);
+ const last=n=>n==="Opponent TBA"?"TBA":n.split(" ").filter(w=>!/^(jr|sr)\.?$/i.test(w)).pop();
+ for(const [x,label,y,tag] of [[last(f.name),"",last(other),"th"],[a.age,"Age",b.age],[a.height,"Height",b.height],[a.reach,"Reach",b.reach],[a.stance,"Stance",b.stance],[rec,"Record",orec]]){
+  const r=t.insertRow();for(const [i,v] of [x,label,y].entries()){const c=document.createElement(tag||"td");c.textContent=v||v===0?v:i===1?"":"—";r.append(c)}}
+ d.append(el("summary","Tale of the tape"),t);return d}
 function upcoming(rows,today){
  const seen=new Set(),s=document.createElement("section");s.className="upcoming";
  const box=document.createElement("details"),sum=el("summary","");box.className="div";box.open=upOpen;box.ontoggle=()=>upOpen=box.open;box.append(sum);s.append(box);
@@ -139,6 +152,7 @@ function upcoming(rows,today){
   d.append(el("div",[day,venue.join(", ")].filter(Boolean).join(" · ")));
   if(f.belt){d.classList.add("title");d.append(el("div","🏆 For the "+f.belt));d.lastChild.className="belt"}
   if(f.odds)d.append(el("div","Odds: "+f.odds));
+  d.append(tale(f,(rows.find(([,x])=>x.name===other)||[])[1],other,k,today));
   box.append(d)}
  sum.textContent="Upcoming fights ("+seen.size+")";
  return seen.size?s:""}
@@ -197,6 +211,8 @@ $("form").onsubmit=async e=>{e.preventDefault();
  data.record=withKOs(data.record);
  if(prev&&prev.odds&&prev.opp===data.opp&&prev.date===data.date)data.odds=prev.odds;
  if(prev&&prev.belt&&prev.opp===data.opp&&prev.date===data.date)data.belt=prev.belt;
+ if(prev&&prev.tape&&prev.name===data.name)data.tape=prev.tape;
+ if(prev&&prev.oppTape&&prev.opp===data.opp)data.oppTape=prev.oppTape;
  if(prev&&prev.last5&&prev.record===data.record)data.last5=prev.last5;
  if(file&&assets){submit.disabled=true;$("status").textContent="Uploading photo…";
   try{const cut=await cutOut(file);data.photo=(await assets.upload(cut.blob)).id;$("status").textContent=cut.ok?"Soonest fights first.":"Photo saved with its background, which wasn’t plain enough to remove."}

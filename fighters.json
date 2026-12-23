@@ -21,7 +21,8 @@
   "rank": "",
   "country": "DR Congo",
   "photo": "photos/691fc9834554d72a4a9e7c4a51d484d6.webp",
-  "last5": "W Deontay Wilder, TKO 3, Dec 2026; D Efe Ajagba, MD, May 2025; L Joseph Parker, TKO 2, Feb 2025; W Jared Anderson, KO 5, Aug 2024; W Carlos Takam, TKO 4, Oct 2023"
+  "last5": "W Deontay Wilder, TKO 3, Dec 2026; D Efe Ajagba, MD, May 2025; L Joseph Parker, TKO 2, Feb 2025; W Jared Anderson, KO 5, Aug 2024; W Carlos Takam, TKO 4, Oct 2023",
+  "tape": "1993-06-01|6'6\"|82 in|Orthodox"
  },
  "fav-chisora": {
   "name": "Derek Chisora",
@@ -45,7 +46,8 @@
   "rank": "",
   "country": "United Kingdom",
   "photo": "photos/dad65f2eaa51df14a5154b68ffd851c3.webp",
-  "last5": "W Michael Pirotton, MD, Sep 2026; W Ivan Balaz, TKO 4, Dec 2025; L David Allen, TKO 5, May 2025; W David Allen, SD, Dec 2024; W Alen Babic, TKO 1, Jul 2024"
+  "last5": "W Michael Pirotton, MD, Sep 2026; W Ivan Balaz, TKO 4, Dec 2025; L David Allen, TKO 5, May 2025; W David Allen, SD, Dec 2024; W Alen Babic, TKO 1, Jul 2024",
+  "tape": "1999-02-27|6'4\"||Orthodox"
  },
  "fav-vanhouter": {
   "name": "Da'Mazion Vanhouter",
@@ -71,7 +73,8 @@
   "photo": "photos/8e50b6168dafb127bfbf0984b9847b15.webp",
   "odds": "Dubois -430, Parker +290 (FanDuel, Dec 22)",
   "last5": "W Fabio Wardley, TKO 2, Oct 2026; W Fabio Wardley, TKO 11, May 2026; L Oleksandr Usyk, KO 5, Jul 2025; W Anthony Joshua, KO 5, Sep 2024; W Filip Hrgovic, TKO 8, Jun 2024",
-  "belt": "WBO heavyweight title"
+  "belt": "WBO heavyweight title",
+  "tape": "1997-09-06|6'5\"|78 in|Orthodox"
  },
  "hw-01": {
   "name": "Agit Kabayel",
@@ -144,7 +147,9 @@
   "country": "United Kingdom",
   "photo": "photos/f66b5087ffc020afcbc9bf9183101ef7.webp",
   "odds": "Itauma -1800, Makhmudov +920 (Oddschecker, Dec 22)",
-  "last5": "L Filip Hrgovic, TKO 9, Aug 2026; W Jermaine Franklin, TKO 5, Mar 2026; W Dillian Whyte, TKO 1, Aug 2025; W Mike Balogun, TKO 2, May 2025; W Demsey McKean, TKO 1, Dec 2024"
+  "last5": "L Filip Hrgovic, TKO 9, Aug 2026; W Jermaine Franklin, TKO 5, Mar 2026; W Dillian Whyte, TKO 1, Aug 2025; W Mike Balogun, TKO 2, May 2025; W Demsey McKean, TKO 1, Dec 2024",
+  "tape": "2004-12-28|6'4½\"|79 in|Southpaw",
+  "oppTape": "1989-06-07|6'6\"|76 in|Orthodox|21-3-0 (19 KOs)"
  },
  "hw-07": {
   "name": "Tyson Fury",
@@ -350,7 +355,8 @@
   "photo": "photos/ec20bc4604549d2a6cc745fc17989b80.webp",
   "odds": "Dubois -430, Parker +290 (FanDuel, Dec 22)",
   "last5": "L Fabio Wardley, TKO 11, Oct 2025; W Martin Bakole, KO 2, Feb 2025; W Zhilei Zhang, MD, Mar 2024; W Deontay Wilder, UD, Dec 2023; W Simon Kean, KO 3, Oct 2023",
-  "belt": "WBO heavyweight title"
+  "belt": "WBO heavyweight title",
+  "tape": "1992-01-09|6'4\"|76 in|Orthodox"
  },
  "hw-24": {
   "name": "Nelson Hysa",
