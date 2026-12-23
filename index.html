@@ -20,7 +20,7 @@ header p{margin:6px 0 0;color:#c4cbe0}
 input,select,button{font:inherit;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:9px 11px}
 button{cursor:pointer;font-weight:600}:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
 summary{cursor:pointer}
-.upcoming .fight{background:linear-gradient(145deg,rgba(255,255,255,.11),rgba(255,255,255,.04));border:1px solid var(--line);border-radius:10px;padding:10px 14px;margin-bottom:8px;font-size:.9rem;display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 10px}
+.upcoming{margin-top:18px}.upcoming .fight{background:linear-gradient(145deg,rgba(255,255,255,.11),rgba(255,255,255,.04));border:1px solid var(--line);border-radius:10px;padding:10px 14px;margin-bottom:8px;font-size:.9rem;display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 10px}
 .upcoming .fight>strong{font-size:1.05rem;flex:1;min-width:0}.upcoming .count{font-weight:700;color:#f2c14e}.upcoming .fight>div{width:100%}
 .form{display:flex;align-items:center;gap:5px;margin:8px 0}.form small{opacity:.7;margin-right:3px}
 .form b{width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font-size:.72rem;color:#fff}
@@ -119,8 +119,10 @@ $("record").onchange=e=>e.target.value=withKOs(e.target.value);
 $("record").placeholder="e.g. 20-1-0 14";
 function reset(){editing=null;$("form").reset();submit.textContent="Add fighter";$("addlabel").textContent="Add a fighter";$("adder").open=false}
 function el(tag,text){const e=document.createElement(tag);e.textContent=text;return e}
+let upOpen=false;
 function upcoming(rows,today){
- const seen=new Set(),s=document.createElement("section");s.className="upcoming";s.append(el("h2","Upcoming fights"));
+ const seen=new Set(),s=document.createElement("section");s.className="upcoming";
+ const box=document.createElement("details"),sum=el("summary","");box.className="div";box.open=upOpen;box.ontoggle=()=>upOpen=box.open;box.append(sum);s.append(box);
  for(const [,f] of rows){
   if(!f.date||f.date<today)continue;
   const [first,...venue]=(f.opp||"").split(",").map(t=>t.trim());
@@ -132,7 +134,8 @@ function upcoming(rows,today){
   d.append(el("strong",f.name+" vs "+other),el("span",n===0?"Today":n+(n===1?" day":" days")));d.lastChild.className="count";
   d.append(el("div",[day,venue.join(", ")].filter(Boolean).join(" · ")));
   if(f.odds)d.append(el("div","Odds: "+f.odds));
-  s.append(d)}
+  box.append(d)}
+ sum.textContent="Upcoming fights ("+seen.size+")";
  return seen.size?s:""}
 function formDots(last5){
  const r=(last5||"").split("; ").filter(t=>/^[WLD] /.test(t));if(!r.length)return"";
