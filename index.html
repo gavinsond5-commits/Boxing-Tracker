@@ -127,7 +127,7 @@ function render(){
   if(/\b(?:Ring|WBC|IBF|WBO|WBA)\s+C\b/i.test(f.rank||""))a.className="champ";
   const rank=el("p",f.rank||"Unranked"),nx=el("p",next);rank.className="rank";nx.className="next";if(f.photo&&col){const img=document.createElement("img");img.className="photo";img.alt="Photo of "+f.name;img.src=f.photo;img.loading="lazy";a.append(img)}
   const flag=flagFor(f.country);if(flag)a.append(flag);
-  a.append(el("h3",f.name),rank,el("p","Record: "+(withKOs(f.record)||"not set")),nx);if(canEdit)a.append(edit,del);
+  a.append(el("h3",f.name),rank,el("p","Record: "+(withKOs(f.record)||"not set")),nx);if(f.odds&&!(f.date&&f.date<today))nx.append(el("div","Polymarket odds: "+f.odds));if(canEdit)a.append(edit,del);
   return a};
  $("list").replaceChildren(...[["","Ranked fighters","No ranked fighters yet."],["fav","Unranked favourites","No unranked favourites yet."]].map(([g,title,empty])=>{
   const s=document.createElement("section"),mine=rows.filter(([,f])=>(f.group||"")===g);
@@ -158,6 +158,7 @@ $("form").onsubmit=async e=>{e.preventDefault();
  if(old)data.photo=old;
  const prev=fighters[id];if(prev&&(prev.fromFav||(prev.group==="fav"&&!data.group)))data.fromFav="yes";
  data.record=withKOs(data.record);
+ if(prev&&prev.odds&&prev.opp===data.opp&&prev.date===data.date)data.odds=prev.odds;
  if(file&&assets){submit.disabled=true;$("status").textContent="Uploading photo…";
   try{const cut=await cutOut(file);data.photo=(await assets.upload(cut.blob)).id;$("status").textContent=cut.ok?"Soonest fights first.":"Photo saved with its background, which wasn’t plain enough to remove."}
   catch(err){$("status").textContent="The photo didn’t upload. Try a smaller JPG or PNG.";submit.disabled=false;return}
