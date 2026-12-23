@@ -63,7 +63,8 @@
   "group": "",
   "rank": "Ring #1, WBO C",
   "country": "United Kingdom",
-  "photo": "photos/8e50b6168dafb127bfbf0984b9847b15.webp"
+  "photo": "photos/8e50b6168dafb127bfbf0984b9847b15.webp",
+  "odds": "Dubois -430, Parker +290 (FanDuel, Dec 22)"
  },
  "hw-01": {
   "name": "Agit Kabayel",
@@ -129,7 +130,8 @@
   "group": "",
   "rank": "Ring #7, WBC #3, IBF #7, WBO #5, WBA #7",
   "country": "United Kingdom",
-  "photo": "photos/f66b5087ffc020afcbc9bf9183101ef7.webp"
+  "photo": "photos/f66b5087ffc020afcbc9bf9183101ef7.webp",
+  "odds": "Itauma -1800, Makhmudov +920 (Oddschecker, Dec 22)"
  },
  "hw-07": {
   "name": "Tyson Fury",
@@ -316,7 +318,8 @@
   "group": "",
   "rank": "WBC #7, WBO #7",
   "country": "New Zealand",
-  "photo": "photos/ec20bc4604549d2a6cc745fc17989b80.webp"
+  "photo": "photos/ec20bc4604549d2a6cc745fc17989b80.webp",
+  "odds": "Dubois -430, Parker +290 (FanDuel, Dec 22)"
  },
  "hw-24": {
   "name": "Nelson Hysa",
