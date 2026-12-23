@@ -70,7 +70,8 @@
   "country": "United Kingdom",
   "photo": "photos/8e50b6168dafb127bfbf0984b9847b15.webp",
   "odds": "Dubois -430, Parker +290 (FanDuel, Dec 22)",
-  "last5": "W Fabio Wardley, TKO 2, Oct 2026; W Fabio Wardley, TKO 11, May 2026; L Oleksandr Usyk, KO 5, Jul 2025; W Anthony Joshua, KO 5, Sep 2024; W Filip Hrgovic, TKO 8, Jun 2024"
+  "last5": "W Fabio Wardley, TKO 2, Oct 2026; W Fabio Wardley, TKO 11, May 2026; L Oleksandr Usyk, KO 5, Jul 2025; W Anthony Joshua, KO 5, Sep 2024; W Filip Hrgovic, TKO 8, Jun 2024",
+  "belt": "WBO heavyweight title"
  },
  "hw-01": {
   "name": "Agit Kabayel",
@@ -348,7 +349,8 @@
   "country": "New Zealand",
   "photo": "photos/ec20bc4604549d2a6cc745fc17989b80.webp",
   "odds": "Dubois -430, Parker +290 (FanDuel, Dec 22)",
-  "last5": "L Fabio Wardley, TKO 11, Oct 2025; W Martin Bakole, KO 2, Feb 2025; W Zhilei Zhang, MD, Mar 2024; W Deontay Wilder, UD, Dec 2023; W Simon Kean, KO 3, Oct 2023"
+  "last5": "L Fabio Wardley, TKO 11, Oct 2025; W Martin Bakole, KO 2, Feb 2025; W Zhilei Zhang, MD, Mar 2024; W Deontay Wilder, UD, Dec 2023; W Simon Kean, KO 3, Oct 2023",
+  "belt": "WBO heavyweight title"
  },
  "hw-24": {
   "name": "Nelson Hysa",

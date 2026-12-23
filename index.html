@@ -20,6 +20,7 @@ header p{margin:6px 0 0;color:#c4cbe0}
 input,select,button{font:inherit;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:9px 11px}
 button{cursor:pointer;font-weight:600}:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
 summary{cursor:pointer}
+.upcoming .fight.title{background:linear-gradient(145deg,rgba(242,193,78,.36),rgba(242,193,78,.1));border-color:#f2c14e;box-shadow:0 0 16px rgba(242,193,78,.3)}.upcoming .title>strong,.upcoming .belt{color:#ffd66b}.upcoming .belt{font-weight:700}
 #search{display:block;width:100%;box-sizing:border-box;margin:14px 0 0;padding:12px 14px;font:inherit;font-size:16px;color:inherit;background:linear-gradient(145deg,rgba(255,255,255,.11),rgba(255,255,255,.04));border:1px solid var(--line);border-radius:10px}
 .upcoming{margin-top:18px}.upcoming .fight{background:linear-gradient(145deg,rgba(255,255,255,.11),rgba(255,255,255,.04));border:1px solid var(--line);border-radius:10px;padding:10px 14px;margin-bottom:8px;font-size:.9rem;display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 10px}
 .upcoming .fight>strong{font-size:1.05rem;flex:1;min-width:0}.upcoming .count{font-weight:700;color:#f2c14e}.upcoming .fight>div{width:100%}
@@ -136,6 +137,7 @@ function upcoming(rows,today){
   const day=new Date(f.date+"T12:00:00").toLocaleDateString("en-US",{month:"short",day:"numeric",year:"numeric"});
   d.append(el("strong",f.name+" vs "+other),el("span",n===0?"Today":n+(n===1?" day":" days")));d.lastChild.className="count";
   d.append(el("div",[day,venue.join(", ")].filter(Boolean).join(" · ")));
+  if(f.belt){d.classList.add("title");d.append(el("div","🏆 For the "+f.belt));d.lastChild.className="belt"}
   if(f.odds)d.append(el("div","Odds: "+f.odds));
   box.append(d)}
  sum.textContent="Upcoming fights ("+seen.size+")";
@@ -194,6 +196,7 @@ $("form").onsubmit=async e=>{e.preventDefault();
  const prev=fighters[id];if(prev&&(prev.fromFav||(prev.group==="fav"&&!data.group)))data.fromFav="yes";
  data.record=withKOs(data.record);
  if(prev&&prev.odds&&prev.opp===data.opp&&prev.date===data.date)data.odds=prev.odds;
+ if(prev&&prev.belt&&prev.opp===data.opp&&prev.date===data.date)data.belt=prev.belt;
  if(prev&&prev.last5&&prev.record===data.record)data.last5=prev.last5;
  if(file&&assets){submit.disabled=true;$("status").textContent="Uploading photo…";
   try{const cut=await cutOut(file);data.photo=(await assets.upload(cut.blob)).id;$("status").textContent=cut.ok?"Soonest fights first.":"Photo saved with its background, which wasn’t plain enough to remove."}
