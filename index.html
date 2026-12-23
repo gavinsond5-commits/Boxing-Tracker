@@ -135,7 +135,7 @@ function render(){
   const divs=[...new Set(mine.map(([,f])=>divOf(f)))].sort((a,b)=>order(a)-order(b));
   s.append(el("h2",title),...(mine.length?divs.map(d=>{
    const box=document.createElement("details"),inside=mine.filter(([,f])=>divOf(f)===d),key=g+"|"+d;
-   box.className="div";box.open=!canEdit||opened.has(key);box.ontoggle=()=>box.open?opened.add(key):opened.delete(key);
+   box.className="div";box.open=opened.has(key);box.ontoggle=()=>box.open?opened.add(key):opened.delete(key);
    box.append(el("summary",(d||"No division")+" ("+inside.length+")"),...inside.map(card));return box}):[el("p",empty)]));return s}))
 }
 // Clears a plain backdrop by flood filling inward from the top and side edges.
