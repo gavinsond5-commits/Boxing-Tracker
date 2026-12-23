@@ -58,6 +58,8 @@ form button{background:rgba(255,255,255,.9);color:#000}
 
 .upcoming .fight{background:rgba(18,18,26,.93);border-color:rgba(255,255,255,.34);box-shadow:0 6px 20px rgba(0,0,0,.6)}.upcoming .fight.title{background:linear-gradient(145deg,rgba(92,70,14,.96),rgba(36,28,10,.96));border:2px solid #f2c14e;box-shadow:0 0 16px rgba(242,193,78,.35)}.tape td:nth-child(2){opacity:.8}
 article p.title-label{display:inline-block;margin:4px 0 6px;padding:3px 10px;border-radius:999px;background:#f5cc55;color:#1d1605;font-weight:700;font-size:.85rem}
+article p.title-label.silver{background:#cfd6de;color:#12151a}
+article.silver{--corner:#cfd6de;background:linear-gradient(145deg,rgba(74,82,94,.96),rgba(28,32,40,.96));border:1px solid rgba(207,214,222,.85);border-left:4px solid var(--corner);box-shadow:0 0 16px rgba(207,214,222,.3)}article.silver h3,article.silver .rank{color:#eef2f7}
 #status:empty{display:none}
 #tools{display:flex;gap:10px;margin-top:10px}#tools label{flex:1;min-width:0;font-size:.8rem;opacity:1}#tools select{display:block;width:100%;box-sizing:border-box;margin-top:4px;padding:10px;font:inherit;font-size:16px;color:inherit;background:rgba(18,18,26,.93);border:1px solid var(--line);border-radius:10px}#tools option,#tools optgroup{background:#12121a;color:#fff}
 #updated{font-size:.8rem;opacity:.7;margin:4px 0 0}
@@ -179,6 +181,7 @@ const wins=f=>parseInt(f.record,10)||0,kos=f=>+((f.record||"").match(/(\d+)\s*KO
 function champLabels(f){const names={Ring:"The Ring",WBC:"WBC",IBF:"IBF",WBO:"WBO",WBA:"WBA"+(f.wba?" "+f.wba:"")};
  const held=[...(f.rank||"").matchAll(/\b(Ring|WBC|IBF|WBO|WBA)\s+C\b/g)].map(m=>names[m[1]]);if(!held.length)return"";
  const p=document.createElement("p");p.className="title-label";p.textContent="🏆 "+held.join(" & ")+" champion";return p}
+function regionalLabel(f){if(!f.regional)return"";const p=document.createElement("p");p.className="title-label silver";p.textContent="🥈 "+f.regional+" champion";return p}
 function countryOptions(){
  const sel=$("show"),have=[...new Set(Object.values(fighters).map(f=>f.country).filter(Boolean))].sort();
  if(sel.dataset.have===have.join())return;const v=sel.value;sel.dataset.have=have.join();
@@ -200,7 +203,8 @@ function render(){
   if(/\b(?:Ring|WBC|IBF|WBO|WBA)\s+C\b/i.test(f.rank||""))a.className="champ";
   const rank=el("p",f.rank||"Unranked"),nx=el("p",next);rank.className="rank";nx.className="next";if(f.photo&&col){const img=document.createElement("img");img.className="photo";img.alt="Photo of "+f.name;img.src=f.photo;img.loading="lazy";a.append(img)}
   const flag=flagFor(f.country);if(flag)a.append(flag);
-  a.append(el("h3",f.name),champLabels(f),rank,el("p","Record: "+(withKOs(f.record)||"not set")),formDots(f.last5),nx);if(f.odds&&!(f.date&&f.date<today))nx.append(el("div","Odds: "+f.odds));if(f.last5){const d=document.createElement("details");d.className="last5";d.append(el("summary","Last 5 fights"));for(const t of f.last5.split("; "))d.append(el("div",t==="(incomplete)"?"Other recent fights not confirmed":t));a.append(d)}if(canEdit)a.append(edit,del);
+  if(f.regional&&a.className!=="champ")a.className="silver";
+  a.append(el("h3",f.name),champLabels(f),regionalLabel(f),rank,el("p","Record: "+(withKOs(f.record)||"not set")),formDots(f.last5),nx);if(f.odds&&!(f.date&&f.date<today))nx.append(el("div","Odds: "+f.odds));if(f.last5){const d=document.createElement("details");d.className="last5";d.append(el("summary","Last 5 fights"));for(const t of f.last5.split("; "))d.append(el("div",t==="(incomplete)"?"Other recent fights not confirmed":t));a.append(d)}if(canEdit)a.append(edit,del);
   return a};
  const q=$("search").value.trim().toLowerCase(),show=$("show").value,active=!!(q||show);
  const keep=f=>(!q||f.name.toLowerCase().includes(q))&&(!show||(show==="champ"?isChamp(f):show==="booked"?f.date>=today:show==="unbeaten"?/^\d+-0(-|\s|$)/.test(f.record||""):f.country===show.slice(2))),shown=active?rows.filter(([,f])=>keep(f)):rows;
@@ -238,6 +242,7 @@ $("form").onsubmit=async e=>{e.preventDefault();
  if(prev&&prev.tape&&prev.name===data.name)data.tape=prev.tape;
  if(prev&&prev.oppTape&&prev.opp===data.opp)data.oppTape=prev.oppTape;
  if(prev&&prev.wba&&prev.name===data.name&&/WBA\s+C\b/.test(data.rank||""))data.wba=prev.wba;
+ if(prev&&prev.regional&&prev.name===data.name)data.regional=prev.regional;
  if(prev&&prev.last5&&prev.record===data.record)data.last5=prev.last5;
  if(file&&assets){submit.disabled=true;$("status").textContent="Uploading photo…";
   try{const cut=await cutOut(file);data.photo=(await assets.upload(cut.blob)).id;$("status").textContent=cut.ok?"Soonest fights first.":"Photo saved with its background, which wasn’t plain enough to remove."}
