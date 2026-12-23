@@ -57,6 +57,8 @@ form button{background:rgba(255,255,255,.9);color:#000}
 .arena{position:fixed;inset:0;width:100%;height:100%;object-fit:cover;z-index:-1;opacity:.75;pointer-events:none}
 
 .upcoming .fight{background:rgba(18,18,26,.93);border-color:rgba(255,255,255,.34);box-shadow:0 6px 20px rgba(0,0,0,.6)}.upcoming .fight.title{background:linear-gradient(145deg,rgba(92,70,14,.96),rgba(36,28,10,.96));border:2px solid #f2c14e;box-shadow:0 0 16px rgba(242,193,78,.35)}.tape td:nth-child(2){opacity:.8}
+#status:empty{display:none}
+#tools{display:flex;gap:10px;margin-top:10px}#tools label{flex:1;min-width:0;font-size:.8rem;opacity:1}#tools select{display:block;width:100%;box-sizing:border-box;margin-top:4px;padding:10px;font:inherit;font-size:16px;color:inherit;background:rgba(18,18,26,.93);border:1px solid var(--line);border-radius:10px}#tools option,#tools optgroup{background:#12121a;color:#fff}
 #updated{font-size:.8rem;opacity:.7;margin:4px 0 0}
 header,#adder,.div>summary,article,#search{background:rgba(18,18,26,.93);box-shadow:0 6px 20px rgba(0,0,0,.6)}article.champ{background:linear-gradient(145deg,rgba(92,70,14,.96),rgba(36,28,10,.96));box-shadow:0 0 16px rgba(242,193,78,.35)}
 
@@ -65,6 +67,7 @@ header,#adder,.div>summary,article,#search{background:rgba(18,18,26,.93);box-sha
 <p id="status">Loading your fighters…</p><p id="updated" hidden></p></header>
 <details id="adder"><summary id="addlabel">Add a fighter</summary><form id="form"></form></details>
 <input id="search" type="search" placeholder="Search fighters" aria-label="Search fighters" autocomplete="off">
+<div id="tools"><label>Sort by<select id="sort"><option value="next">Next fight</option><option value="rank">Ranking</option><option value="name">Name A–Z</option><option value="wins">Most wins</option><option value="kos">Most knockouts</option></select></label><label>Show<select id="show"><option value="">All fighters</option><option value="champ">Champions</option><option value="booked">With a fight booked</option><option value="unbeaten">Unbeaten</option></select></label></div>
 <div id="list"></div>
 </main>
 <script>
@@ -124,6 +127,7 @@ async function persist(id){try{
  else localStorage.setItem(KEY,JSON.stringify(fighters))
 }catch(e){$("status").textContent="That change didn’t save. Try again."}}
 $("search").oninput=()=>render();
+$("sort").onchange=$("show").onchange=()=>render();
 const withKOs=t=>(t||"").trim().replace(/^(\d+\s*-\s*\d+(?:\s*-\s*\d+)?)(?:\s*[,(]\s*|\s+)(\d+)\s*(?:kos?)?\s*\)?$/i,(m,w,k)=>w+" ("+k+(k==="1"?" KO)":" KOs)"));
 $("record").onchange=e=>e.target.value=withKOs(e.target.value);
 $("record").placeholder="e.g. 20-1-0 14";
@@ -168,10 +172,20 @@ function formDots(last5){
  p.append(el("small","Form (newest first)"));
  for(const t of r){const b=el("b",t[0]);b.className=t[0];b.title=t;p.append(b)}
  return p}
+const isChamp=f=>/\b(?:Ring|WBC|IBF|WBO|WBA)\s+C\b/i.test(f.rank||"");
+const bestRank=f=>{const n=[...(f.rank||"").matchAll(/(?:Ring|WBC|IBF|WBO|WBA)\s+(C\b|#\d+)/gi)].map(m=>/c/i.test(m[1])?0:+m[1].slice(1));return n.length?Math.min(...n)*10-n.length:999};
+const wins=f=>parseInt(f.record,10)||0,kos=f=>+((f.record||"").match(/(\d+)\s*KO/i)||[])[1]||0;
+function countryOptions(){
+ const sel=$("show"),have=[...new Set(Object.values(fighters).map(f=>f.country).filter(Boolean))].sort();
+ if(sel.dataset.have===have.join())return;const v=sel.value;sel.dataset.have=have.join();
+ sel.querySelector("optgroup")?.remove();const g=document.createElement("optgroup");g.label="Country";
+ for(const c of have)g.append(new Option(c,"c:"+c));sel.append(g);sel.value=v}
 function render(){
  const today=new Date().toLocaleDateString("en-CA");
  const key=f=>f.date>=today?f.date:"9999";
- const rows=Object.entries(fighters).sort((a,b)=>key(a[1]).localeCompare(key(b[1]))||a[1].name.localeCompare(b[1].name));
+ countryOptions();
+ const by={next:(a,b)=>key(a).localeCompare(key(b)),rank:(a,b)=>bestRank(a)-bestRank(b),name:()=>0,wins:(a,b)=>wins(b)-wins(a),kos:(a,b)=>kos(b)-kos(a)}[$("sort").value];
+ const rows=Object.entries(fighters).sort((a,b)=>by(a[1],b[1])||a[1].name.localeCompare(b[1].name));
  const card=([id,f])=>{
   let next="Next fight: TBA";
   if(f.date){const n=Math.round((Date.parse(f.date)-Date.parse(today))/864e5);next="Next fight: "+f.date+(n>0?" ("+n+(n===1?" day":" days")+" to go)":n===0?" (today)":" (passed, update the record)")}
@@ -184,14 +198,15 @@ function render(){
   const flag=flagFor(f.country);if(flag)a.append(flag);
   a.append(el("h3",f.name),rank,el("p","Record: "+(withKOs(f.record)||"not set")),formDots(f.last5),nx);if(f.odds&&!(f.date&&f.date<today))nx.append(el("div","Odds: "+f.odds));if(f.last5){const d=document.createElement("details");d.className="last5";d.append(el("summary","Last 5 fights"));for(const t of f.last5.split("; "))d.append(el("div",t==="(incomplete)"?"Other recent fights not confirmed":t));a.append(d)}if(canEdit)a.append(edit,del);
   return a};
- const q=$("search").value.trim().toLowerCase(),shown=q?rows.filter(([,f])=>f.name.toLowerCase().includes(q)):rows;
- $("list").replaceChildren(q?(shown.length?"":el("p","No fighter matches that name.")):upcoming(rows,today),...[["","Ranked fighters","No ranked fighters yet."],["fav","Unranked favourites","No unranked favourites yet."]].filter(([g])=>!q||shown.some(([,f])=>(f.group||"")===g)).map(([g,title,empty])=>{
+ const q=$("search").value.trim().toLowerCase(),show=$("show").value,active=!!(q||show);
+ const keep=f=>(!q||f.name.toLowerCase().includes(q))&&(!show||(show==="champ"?isChamp(f):show==="booked"?f.date>=today:show==="unbeaten"?/^\d+-0(-|\s|$)/.test(f.record||""):f.country===show.slice(2))),shown=active?rows.filter(([,f])=>keep(f)):rows;
+ $("list").replaceChildren(active?(shown.length?"":el("p","No fighters match.")):upcoming(rows,today),...[["","Ranked fighters","No ranked fighters yet."],["fav","Unranked favourites","No unranked favourites yet."]].filter(([g])=>!active||shown.some(([,f])=>(f.group||"")===g)).map(([g,title,empty])=>{
   const s=document.createElement("section"),mine=shown.filter(([,f])=>(f.group||"")===g);
   const order=d=>{const i=DIVS.indexOf(d);return i<0?DIVS.length:i};
   const divs=[...new Set(mine.map(([,f])=>divOf(f)))].sort((a,b)=>order(a)-order(b));
   s.append(el("h2",title),...(mine.length?divs.map(d=>{
    const box=document.createElement("details"),inside=mine.filter(([,f])=>divOf(f)===d),key=g+"|"+d;
-   box.className="div";box.open=!!q||opened.has(key);box.ontoggle=()=>q?0:box.open?opened.add(key):opened.delete(key);
+   box.className="div";box.open=active||opened.has(key);box.ontoggle=()=>active?0:box.open?opened.add(key):opened.delete(key);
    box.append(el("summary",(d||"No division")+" ("+inside.length+")"),...inside.map(card));return box}):[el("p",empty)]));return s}))
 }
 // Clears a plain backdrop by flood filling inward from the top and side edges.
@@ -231,5 +246,5 @@ function ready(note){$("status").textContent=note;submit.disabled=false;render()
 // Public, view-only copy: fighters come from fighters.json beside this page.
 canEdit=false;$("adder").hidden=true;col=true;
 fetch("updated.txt",{cache:"no-cache"}).then(r=>r.ok?r.text():"").then(showUpdated).catch(()=>{});
-fetch("fighters.json",{cache:"no-cache"}).then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{fighters=d;ready("Soonest fights first.")}).catch(()=>$("status").textContent="Couldn’t load the fighters. Reload to try again.");
+fetch("fighters.json",{cache:"no-cache"}).then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{fighters=d;ready("")}).catch(()=>$("status").textContent="Couldn’t load the fighters. Reload to try again.");
 </script></body></html>
