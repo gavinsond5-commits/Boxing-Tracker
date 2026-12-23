@@ -9,7 +9,7 @@ Prints the photo ids still to download and stops (exit 2) if any are missing.
 import datetime, glob, json, os, re, sys
 from PIL import Image
 
-FIELDS = ("name", "division", "record", "date", "opp", "group", "rank", "country", "odds")
+FIELDS = ("name", "division", "record", "date", "opp", "group", "rank", "country", "odds", "last5")
 export, assets = sys.argv[1], sys.argv[2]
 root = os.path.dirname(os.path.abspath(__file__))
 os.chdir(root)
@@ -20,7 +20,7 @@ for path in sorted(glob.glob(os.path.join(export, "**", "*.json"), recursive=Tru
     d = d.get("data", d)
     if not d.get("name"):
         continue
-    row = {k: str(d.get(k, ""))[:160] for k in FIELDS}
+    row = {k: str(d.get(k, ""))[:600 if k == "last5" else 160] for k in FIELDS}
     pid = d.get("photo", "")
     if re.fullmatch(r"[0-9a-f]{32}", pid or ""):
         row["photo"] = f"photos/{pid}.webp"

@@ -20,6 +20,7 @@ header p{margin:6px 0 0;color:#c4cbe0}
 input,select,button{font:inherit;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:9px 11px}
 button{cursor:pointer;font-weight:600}:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
 summary{cursor:pointer}
+.last5{clear:both;font-size:.9rem;margin:8px 0}.last5>summary{font-weight:600}.last5>div{padding:4px 0;border-top:1px solid var(--line)}
 #adder{margin:14px 0;background:var(--card);border-radius:12px;padding:0 14px}#adder>summary{padding:13px 0;font-weight:600}
 form{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;padding-bottom:14px}
 label{display:grid;gap:3px;font-size:.85rem;color:var(--soft);min-width:0}label input,label select{width:100%;font-size:1rem;color:var(--ink);background:var(--bg)}
@@ -127,7 +128,7 @@ function render(){
   if(/\b(?:Ring|WBC|IBF|WBO|WBA)\s+C\b/i.test(f.rank||""))a.className="champ";
   const rank=el("p",f.rank||"Unranked"),nx=el("p",next);rank.className="rank";nx.className="next";if(f.photo&&col){const img=document.createElement("img");img.className="photo";img.alt="Photo of "+f.name;img.src=f.photo;img.loading="lazy";a.append(img)}
   const flag=flagFor(f.country);if(flag)a.append(flag);
-  a.append(el("h3",f.name),rank,el("p","Record: "+(withKOs(f.record)||"not set")),nx);if(f.odds&&!(f.date&&f.date<today))nx.append(el("div","Odds: "+f.odds));if(canEdit)a.append(edit,del);
+  a.append(el("h3",f.name),rank,el("p","Record: "+(withKOs(f.record)||"not set")),nx);if(f.odds&&!(f.date&&f.date<today))nx.append(el("div","Odds: "+f.odds));if(f.last5){const d=document.createElement("details");d.className="last5";d.append(el("summary","Last 5 fights"));for(const t of f.last5.split("; "))d.append(el("div",t==="(incomplete)"?"Other recent fights not confirmed":t));a.append(d)}if(canEdit)a.append(edit,del);
   return a};
  $("list").replaceChildren(...[["","Ranked fighters","No ranked fighters yet."],["fav","Unranked favourites","No unranked favourites yet."]].map(([g,title,empty])=>{
   const s=document.createElement("section"),mine=rows.filter(([,f])=>(f.group||"")===g);
@@ -159,6 +160,7 @@ $("form").onsubmit=async e=>{e.preventDefault();
  const prev=fighters[id];if(prev&&(prev.fromFav||(prev.group==="fav"&&!data.group)))data.fromFav="yes";
  data.record=withKOs(data.record);
  if(prev&&prev.odds&&prev.opp===data.opp&&prev.date===data.date)data.odds=prev.odds;
+ if(prev&&prev.last5&&prev.record===data.record)data.last5=prev.last5;
  if(file&&assets){submit.disabled=true;$("status").textContent="Uploading photo…";
   try{const cut=await cutOut(file);data.photo=(await assets.upload(cut.blob)).id;$("status").textContent=cut.ok?"Soonest fights first.":"Photo saved with its background, which wasn’t plain enough to remove."}
   catch(err){$("status").textContent="The photo didn’t upload. Try a smaller JPG or PNG.";submit.disabled=false;return}

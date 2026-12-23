@@ -8,7 +8,8 @@
   "group": "",
   "rank": "Ring C, WBO #1",
   "country": "Ukraine",
-  "photo": "photos/0f67dfd5de478ae80e8891b9c4e6955e.webp"
+  "photo": "photos/0f67dfd5de478ae80e8891b9c4e6955e.webp",
+  "last5": "W Rico Verhoeven, TKO 11, May 2026; W Daniel Dubois, KO 5, Jul 2025; W Tyson Fury, UD, Dec 2024; W Tyson Fury, SD, May 2024; W Daniel Dubois, KO 9, Aug 2023"
  },
  "fav-bakole": {
   "name": "Martin Bakole",
@@ -19,7 +20,8 @@
   "group": "fav",
   "rank": "",
   "country": "DR Congo",
-  "photo": "photos/691fc9834554d72a4a9e7c4a51d484d6.webp"
+  "photo": "photos/691fc9834554d72a4a9e7c4a51d484d6.webp",
+  "last5": "W Deontay Wilder, TKO 3, Dec 2026; D Efe Ajagba, MD, May 2025; L Joseph Parker, TKO 2, Feb 2025; W Jared Anderson, KO 5, Aug 2024; W Carlos Takam, TKO 4, Oct 2023"
  },
  "fav-chisora": {
   "name": "Derek Chisora",
@@ -30,7 +32,8 @@
   "group": "fav",
   "rank": "",
   "country": "United Kingdom",
-  "photo": "photos/b7ad98f3b3a42ff5f3fc6cb19c8c2ed8.webp"
+  "photo": "photos/b7ad98f3b3a42ff5f3fc6cb19c8c2ed8.webp",
+  "last5": "L Deontay Wilder, SD, Apr 2026; W Otto Wallin, UD, Feb 2025; W Joe Joyce, UD, Jul 2024; W Gerald Washington, UD, Aug 2023; L Tyson Fury, TKO 10, Dec 2022"
  },
  "fav-fisher": {
   "name": "Johnny Fisher",
@@ -41,7 +44,8 @@
   "group": "fav",
   "rank": "",
   "country": "United Kingdom",
-  "photo": "photos/dad65f2eaa51df14a5154b68ffd851c3.webp"
+  "photo": "photos/dad65f2eaa51df14a5154b68ffd851c3.webp",
+  "last5": "W Michael Pirotton, MD, Sep 2026; W Ivan Balaz, TKO 4, Dec 2025; L David Allen, TKO 5, May 2025; W David Allen, SD, Dec 2024; W Alen Babic, TKO 1, Jul 2024"
  },
  "fav-vanhouter": {
   "name": "Da'Mazion Vanhouter",
@@ -52,7 +56,8 @@
   "group": "fav",
   "rank": "",
   "country": "USA",
-  "photo": "photos/1da8533c1a6b9f9542a6235051708525.webp"
+  "photo": "photos/1da8533c1a6b9f9542a6235051708525.webp",
+  "last5": "L Michael Essomba, points, Dec 2026; W Ivan Balaz, TKO 1, Nov 2026; W Raphael Akpejiori, KO 1, Sep 2026; W Raphael Murphy, TKO 1, May 2026; W Francisco Gomez Flores, TKO 3, Feb 2026"
  },
  "hw-00": {
   "name": "Daniel Dubois",
@@ -64,7 +69,8 @@
   "rank": "Ring #1, WBO C",
   "country": "United Kingdom",
   "photo": "photos/8e50b6168dafb127bfbf0984b9847b15.webp",
-  "odds": "Dubois -430, Parker +290 (FanDuel, Dec 22)"
+  "odds": "Dubois -430, Parker +290 (FanDuel, Dec 22)",
+  "last5": "W Fabio Wardley, TKO 2, Oct 2026; W Fabio Wardley, TKO 11, May 2026; L Oleksandr Usyk, KO 5, Jul 2025; W Anthony Joshua, KO 5, Sep 2024; W Filip Hrgovic, TKO 8, Jun 2024"
  },
  "hw-01": {
   "name": "Agit Kabayel",
@@ -75,7 +81,8 @@
   "group": "",
   "rank": "Ring #2, WBC C",
   "country": "Germany",
-  "photo": "photos/501c7b3d80140f079182f4d641eb4d35.webp"
+  "photo": "photos/501c7b3d80140f079182f4d641eb4d35.webp",
+  "last5": "W Nelson Hysa, TKO 2, Nov 2026; W Damian Knyba, TKO 3, Jan 2026; W Zhilei Zhang, KO 6, Feb 2025; W Frank Sanchez, KO 7, May 2024; W Arslanbek Makhmudov, TKO 4, Dec 2023"
  },
  "hw-02": {
   "name": "Filip Hrgovic",
@@ -86,7 +93,8 @@
   "group": "",
   "rank": "Ring #3, IBF C",
   "country": "Croatia",
-  "photo": "photos/f17ef65e8d8ade2a8a2d02bb6ecd1f01.webp"
+  "photo": "photos/f17ef65e8d8ade2a8a2d02bb6ecd1f01.webp",
+  "last5": "W Moses Itauma, TKO 9, Aug 2026; W David Allen, TKO 3, May 2026; W David Adeleye, UD, Aug 2025; W Joe Joyce, UD, Apr 2025; L Daniel Dubois, TKO 8, Jun 2024"
  },
  "hw-03": {
   "name": "Anthony Joshua",
@@ -97,7 +105,8 @@
   "group": "",
   "rank": "Ring #4, IBF #3, WBO #3, WBA C",
   "country": "United Kingdom",
-  "photo": "photos/d50e16ee6a5165f1e8bd9391755eeba9.webp"
+  "photo": "photos/d50e16ee6a5165f1e8bd9391755eeba9.webp",
+  "last5": "W Tyson Fury, MD, Dec 2026; W Kristian Prenga, KO 2, Jul 2026; W Jake Paul, KO 6, Dec 2025; L Daniel Dubois, KO 5, Sep 2024; W Francis Ngannou, KO 2, Mar 2024"
  },
  "hw-04": {
   "name": "Frank Sanchez",
@@ -108,7 +117,8 @@
   "group": "",
   "rank": "Ring #5, IBF #1, WBO #6",
   "country": "Cuba",
-  "photo": "photos/71310ea52ab99eae98cc5ce6cb139294.webp"
+  "photo": "photos/71310ea52ab99eae98cc5ce6cb139294.webp",
+  "last5": "W Richard Torrez Jr, KO 2, May 2026; W Ramon Olivas Echeverria, TKO 3, Feb 2025; L Agit Kabayel, KO 7, May 2024; W Junior Fa, TKO 7, Dec 2023; W Scott Alexander, RTD 4, Sep 2023"
  },
  "hw-05": {
   "name": "Efe Ajagba",
@@ -119,7 +129,8 @@
   "group": "",
   "rank": "Ring #6, WBC #4, WBA #10",
   "country": "Nigeria",
-  "photo": "photos/995133097b3f814692bfed2a9f710874.webp"
+  "photo": "photos/995133097b3f814692bfed2a9f710874.webp",
+  "last5": "W Charles Martin, TKO 4, Feb 2026; D Martin Bakole, MD, May 2025; W Guido Vianello, SD, Apr 2024; W Joseph Goodall, TKO 4, Nov 2023; W Zhan Kossobutskiy, DQ 4, Aug 2023"
  },
  "hw-06": {
   "name": "Moses Itauma",
@@ -131,7 +142,8 @@
   "rank": "Ring #7, WBC #3, IBF #7, WBO #5, WBA #7",
   "country": "United Kingdom",
   "photo": "photos/f66b5087ffc020afcbc9bf9183101ef7.webp",
-  "odds": "Itauma -1800, Makhmudov +920 (Oddschecker, Dec 22)"
+  "odds": "Itauma -1800, Makhmudov +920 (Oddschecker, Dec 22)",
+  "last5": "L Filip Hrgovic, TKO 9, Aug 2026; W Jermaine Franklin, TKO 5, Mar 2026; W Dillian Whyte, TKO 1, Aug 2025; W Mike Balogun, TKO 2, May 2025; W Demsey McKean, TKO 1, Dec 2024"
  },
  "hw-07": {
   "name": "Tyson Fury",
@@ -142,7 +154,8 @@
   "group": "",
   "rank": "Ring #8, IBF #5, WBO #2, WBA #2",
   "country": "United Kingdom",
-  "photo": "photos/25ceb1713097c749d34d05be73ac7f36.webp"
+  "photo": "photos/25ceb1713097c749d34d05be73ac7f36.webp",
+  "last5": "L Anthony Joshua, MD, Dec 2026; W Mariusz Wach, TKO 7, Jul 2026; W Arslanbek Makhmudov, UD, Apr 2026; L Oleksandr Usyk, UD, Dec 2024; L Oleksandr Usyk, SD, May 2024"
  },
  "hw-08": {
   "name": "Murat Gassiev",
@@ -153,7 +166,8 @@
   "group": "",
   "rank": "Ring #9, WBA C",
   "country": "Russia",
-  "photo": "photos/716be541e222dafb8ce1bb313b6dc709.webp"
+  "photo": "photos/716be541e222dafb8ce1bb313b6dc709.webp",
+  "last5": "W Peter Kadiru, TKO 6, Jul 2026; W Kubrat Pulev, KO 6, Dec 2025; W Jeremiah Milton, TKO 7, Aug 2025; W Kem Ljungquist, KO 5, Oct 2024; L Otto Wallin, SD, Sep 2023"
  },
  "hw-09": {
   "name": "Justis Huni",
@@ -164,7 +178,8 @@
   "group": "",
   "rank": "Ring #10, WBC #8, IBF #10",
   "country": "Australia",
-  "photo": "photos/8c6455e4e3013088f4aaa131cd771bc2.webp"
+  "photo": "photos/8c6455e4e3013088f4aaa131cd771bc2.webp",
+  "last5": "W Jeamie Tshikeva, TKO 10, Dec 2026; W Frazer Clarke, MD, Apr 2026; L Fabio Wardley, KO 10, Jun 2025; W Shaun Potgieter, TKO 2, Jan 2025; W Leandro Robutti, TKO 2, Dec 2024"
  },
  "hw-10": {
   "name": "Bakhodir Jalolov",
@@ -175,7 +190,8 @@
   "group": "",
   "rank": "WBC #10, IBF #4, WBO #4",
   "country": "Uzbekistan",
-  "photo": "photos/64c08f89b8d69eb2724455247887d3c3.webp"
+  "photo": "photos/64c08f89b8d69eb2724455247887d3c3.webp",
+  "last5": "W Solomon Dacres, UD, Oct 2026; W Agron Smakici, RTD 7, May 2026; W Vitaly Kudukhov, UD, Oct 2025; W Ihor Shevadzutskyi, UD, Apr 2025; W Chris Thompson, KO 1, Nov 2023"
  },
  "hw-11": {
   "name": "Deontay Wilder",
@@ -186,7 +202,8 @@
   "group": "",
   "rank": "WBC #2, IBF #6, WBO #8",
   "country": "USA",
-  "photo": "photos/49ab2109680e4fa79b791711183f3538.webp"
+  "photo": "photos/49ab2109680e4fa79b791711183f3538.webp",
+  "last5": "L Martin Bakole, TKO 3, Dec 2026; W Derek Chisora, SD, Apr 2026; W Tyrrell Herndon, TKO 7, Jun 2025; L Zhilei Zhang, TKO 5, Jun 2024; L Joseph Parker, UD, Dec 2023"
  },
  "hw-12": {
   "name": "Richard Riakporhe",
@@ -197,7 +214,8 @@
   "group": "",
   "rank": "WBC #9, IBF #8",
   "country": "United Kingdom",
-  "photo": "photos/b48d2f65a42c1cc7722d8fe4d7f0759b.webp"
+  "photo": "photos/b48d2f65a42c1cc7722d8fe4d7f0759b.webp",
+  "last5": "W Jeamie Tshikeva, TKO, Apr 2026; W Tommy Welch, TKO, Nov 2025; W Kevin Espindola, RTD, May 2025; L Chris Billam-Smith, UD, Jun 2024; W Dylan Bregeon, TKO, Nov 2023"
  },
  "hw-13": {
   "name": "Richard Torrez Jr",
@@ -208,7 +226,8 @@
   "group": "",
   "rank": "IBF #9",
   "country": "USA",
-  "photo": "photos/99f96c05f9d0e0cb60714756a8ad5c7e.webp"
+  "photo": "photos/99f96c05f9d0e0cb60714756a8ad5c7e.webp",
+  "last5": "L Frank Sanchez, KO 2, May 2026; W Tomas Salek, TKO 1, Nov 2025; W Guido Vianello, UD, Apr 2025; W Issac Munoz Gutierrez, TKO 3, Dec 2024; W Joey Dawejko, DQ 5, Sep 2024"
  },
  "hw-14": {
   "name": "Jarrell Miller",
@@ -219,7 +238,8 @@
   "group": "",
   "rank": "WBA #1",
   "country": "USA",
-  "photo": "photos/412e796f627637e5bee7f8cdb45ce550.webp"
+  "photo": "photos/412e796f627637e5bee7f8cdb45ce550.webp",
+  "last5": "W Tony Yoka, KO 4, Dec 2026; W Lenier Pero, UD, Apr 2026; W Kingsley Ibeh, SD, Jan 2026; D Andy Ruiz Jr, MD, Aug 2024; L Daniel Dubois, TKO 10, Dec 2023"
  },
  "hw-15": {
   "name": "Vartan Arutyunyan",
@@ -230,7 +250,8 @@
   "group": "",
   "rank": "WBA #4",
   "country": "Russia",
-  "photo": "photos/96da8106728975abeb274494426064d2.webp"
+  "photo": "photos/96da8106728975abeb274494426064d2.webp",
+  "last5": "W Basir Abakarov, UD, Aug 2026; W Georgiy Yunovidov, TKO 6, Feb 2026; W Vitaly Kudukhov, UD, Aug 2025; W Kareb Shitana, TKO 6, Mar 2025; W Dilan Prasovic, TKO 1, Nov 2024"
  },
  "hw-16": {
   "name": "Dainier Pero",
@@ -241,7 +262,8 @@
   "group": "",
   "rank": "WBA #5",
   "country": "Cuba",
-  "photo": "photos/065314f5e4999216b0c19f8412919bd5.webp"
+  "photo": "photos/065314f5e4999216b0c19f8412919bd5.webp",
+  "last5": "W Aleem Whitfield, TKO 3, Aug 2026; W Donald Haynesworth, RTD 2, Feb 2026; W Mario Aguilar Lopez, RTD 2, Jan 2026; W Cesar Navarro, UD, May 2025; W Walter Burns, TKO 1, Dec 2024"
  },
  "hw-17": {
   "name": "Deontae Pettigrew",
@@ -252,7 +274,8 @@
   "group": "",
   "rank": "WBA #6",
   "country": "USA",
-  "photo": "photos/178ffaacff5b66c79fc45a84bbe8e554.webp"
+  "photo": "photos/178ffaacff5b66c79fc45a84bbe8e554.webp",
+  "last5": "W Opponent not confirmed, TKO 2, Oct 2026; W Roberto Peralta, Oct 2026; W Zederic Stephenson, Aug 2026; W Carlos Stand, Jul 2026; (incomplete)"
  },
  "hw-18": {
   "name": "Gurgen Hovhannisyan",
@@ -263,7 +286,8 @@
   "group": "",
   "rank": "WBA #8",
   "country": "Armenia",
-  "photo": "photos/e3284c314350cb5ceaf7cf5759efe2c6.webp"
+  "photo": "photos/e3284c314350cb5ceaf7cf5759efe2c6.webp",
+  "last5": "W Cesar Navarro, TKO 5, Mar 2026; W Chris Thomas, TKO 3, Jul 2025; W Dajuan Calloway, KO 5, Apr 2025; W Patrick Mailata, MD, Dec 2024; W Luis Pascual, RTD 5, May 2024"
  },
  "hw-19": {
   "name": "Artem Suslenkov",
@@ -274,7 +298,8 @@
   "group": "",
   "rank": "WBA #9",
   "country": "Russia",
-  "photo": "photos/d940ddb4a5d04d720a682bab9842715c.webp"
+  "photo": "photos/d940ddb4a5d04d720a682bab9842715c.webp",
+  "last5": "W Joe Joyce, TKO 11, Jul 2026; W Artur Mann, TKO 3, Apr 2026; W Agron Smakici, RTD 5, Oct 2025; W Jack Mulowayi, MD, Jan 2025; W Christian Hammer, UD, Oct 2024"
  },
  "hw-20": {
   "name": "Lawrence Okolie",
@@ -285,7 +310,8 @@
   "group": "",
   "rank": "WBC #1",
   "country": "United Kingdom",
-  "photo": "photos/45ac6a79313936daed93798106e3460e.webp"
+  "photo": "photos/45ac6a79313936daed93798106e3460e.webp",
+  "last5": "W Ebenezer Tetteh, RTD 2, Dec 2025; W Kevin Lerena, UD, Jul 2025; W Hussein Muhamed, KO 1, Dec 2024; W Lukasz Rozanski, KO 1, May 2024; L Chris Billam-Smith, MD, May 2023"
  },
  "hw-21": {
   "name": "Mourad Aliev",
@@ -296,7 +322,8 @@
   "group": "",
   "rank": "WBC #5",
   "country": "France",
-  "photo": "photos/27c163b838393aecf23791576ae2c778.webp"
+  "photo": "photos/27c163b838393aecf23791576ae2c778.webp",
+  "last5": "W Umut Camkiran, UD, Nov 2026; W Yonny Molina, RTD 1, Nov 2025; L Labinot Xhoxhaj, UD, Jun 2025; W Davide Brito, TKO 6, Dec 2024; (incomplete)"
  },
  "hw-22": {
   "name": "Fabio Wardley",
@@ -307,7 +334,8 @@
   "group": "",
   "rank": "WBC #6",
   "country": "United Kingdom",
-  "photo": "photos/e6b6b49641bca87af2f3e560b29101d2.webp"
+  "photo": "photos/e6b6b49641bca87af2f3e560b29101d2.webp",
+  "last5": "L Daniel Dubois, TKO 2, Oct 2026; L Daniel Dubois, TKO 11, May 2026; W Joseph Parker, TKO 11, Oct 2025; W Justis Huni, KO 10, Jun 2025; W Frazer Clarke, TKO 1, Oct 2024"
  },
  "hw-23": {
   "name": "Joseph Parker",
@@ -319,7 +347,8 @@
   "rank": "WBC #7, WBO #7",
   "country": "New Zealand",
   "photo": "photos/ec20bc4604549d2a6cc745fc17989b80.webp",
-  "odds": "Dubois -430, Parker +290 (FanDuel, Dec 22)"
+  "odds": "Dubois -430, Parker +290 (FanDuel, Dec 22)",
+  "last5": "L Fabio Wardley, TKO 11, Oct 2025; W Martin Bakole, KO 2, Feb 2025; W Zhilei Zhang, MD, Mar 2024; W Deontay Wilder, UD, Dec 2023; W Simon Kean, KO 3, Oct 2023"
  },
  "hw-24": {
   "name": "Nelson Hysa",
@@ -330,7 +359,8 @@
   "group": "",
   "rank": "WBO #9",
   "country": "Albania",
-  "photo": "photos/30eaa947772737835c5582a5bb4e9cf4.webp"
+  "photo": "photos/30eaa947772737835c5582a5bb4e9cf4.webp",
+  "last5": "L Agit Kabayel, TKO 2, Nov 2026; W Thomas Narmo, TKO, Aug 2026; W Abel Pesut, RTD, Oct 2025; W Patrick Korte, TKO, Jun 2025; W Edwin Castillo, KO, Apr 2025"
  },
  "hw-25": {
   "name": "Viktor Vykhryst",
@@ -341,6 +371,7 @@
   "group": "",
   "rank": "WBO #10",
   "country": "Ukraine",
-  "photo": "photos/8483313e4ee4c51185e43f63f7f85dce.webp"
+  "photo": "photos/8483313e4ee4c51185e43f63f7f85dce.webp",
+  "last5": "W Mariusz Wach, UD, Mar 2026; W Todorche Cvetkov, KO 1, Jan 2026; W Christopher Lovejoy, KO 1, Jun 2025; W Mirko Tintor, UD, Sep 2024; (incomplete)"
  }
 }
