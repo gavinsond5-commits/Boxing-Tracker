@@ -9,7 +9,7 @@ Prints the photo ids still to download and stops (exit 2) if any are missing.
 import datetime, glob, json, os, re, sys
 from PIL import Image
 
-FIELDS = ("name", "division", "record", "date", "opp", "group", "rank", "country", "odds", "last5", "belt", "tape", "oppTape")
+FIELDS = ("name", "division", "record", "date", "opp", "group", "rank", "country", "odds", "last5", "belt", "tape", "oppTape", "wba")
 export, assets = sys.argv[1], sys.argv[2]
 root = os.path.dirname(os.path.abspath(__file__))
 os.chdir(root)

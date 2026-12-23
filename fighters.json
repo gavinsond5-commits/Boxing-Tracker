@@ -110,7 +110,8 @@
   "rank": "Ring #4, IBF #3, WBO #3, WBA C",
   "country": "United Kingdom",
   "photo": "photos/d50e16ee6a5165f1e8bd9391755eeba9.webp",
-  "last5": "W Tyson Fury, MD, Dec 2026; W Kristian Prenga, KO 2, Jul 2026; W Jake Paul, KO 6, Dec 2025; L Daniel Dubois, KO 5, Sep 2024; W Francis Ngannou, KO 2, Mar 2024"
+  "last5": "W Tyson Fury, MD, Dec 2026; W Kristian Prenga, KO 2, Jul 2026; W Jake Paul, KO 6, Dec 2025; L Daniel Dubois, KO 5, Sep 2024; W Francis Ngannou, KO 2, Mar 2024",
+  "wba": "Super"
  },
  "hw-04": {
   "name": "Frank Sanchez",
@@ -173,7 +174,8 @@
   "rank": "Ring #9, WBA C",
   "country": "Russia",
   "photo": "photos/716be541e222dafb8ce1bb313b6dc709.webp",
-  "last5": "W Peter Kadiru, TKO 6, Jul 2026; W Kubrat Pulev, KO 6, Dec 2025; W Jeremiah Milton, TKO 7, Aug 2025; W Kem Ljungquist, KO 5, Oct 2024; L Otto Wallin, SD, Sep 2023"
+  "last5": "W Peter Kadiru, TKO 6, Jul 2026; W Kubrat Pulev, KO 6, Dec 2025; W Jeremiah Milton, TKO 7, Aug 2025; W Kem Ljungquist, KO 5, Oct 2024; L Otto Wallin, SD, Sep 2023",
+  "wba": "Regular"
  },
  "hw-09": {
   "name": "Justis Huni",
