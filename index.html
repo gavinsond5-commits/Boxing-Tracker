@@ -3,16 +3,16 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Boxing Tracker</title>
 <meta name="claude:search" content="A personal boxing watchlist. Add fighters with their division, ranking, record and next fight, then edit them as things change. Fighters are ordered by upcoming fight date with a days-to-go count.">
-<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700&family=Barlow:wght@400;600&display=swap" rel="stylesheet">
+<link href="https://api.fontshare.com/v2/css?f[]=switzer@400,600,700&display=swap" rel="stylesheet">
 <style>
 :root,:root[data-theme]{color-scheme:dark;--bg:#000;--card:rgba(255,255,255,.07);--ink:#f5f6fa;--soft:#aeb3c2;--line:rgba(255,255,255,.16);--red:#ff5d68;--blue:#6c9dff;--poster:rgba(255,255,255,.07);box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 *{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 Barlow,system-ui,sans-serif}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 Switzer,system-ui,sans-serif}
 main{max-width:640px;margin:auto;padding:20px 16px 48px}
-h1,h2,h3{font-family:"Barlow Condensed","Arial Narrow",sans-serif;margin:0;line-height:1.05}
+h1,h2,h3{font-family:Switzer,system-ui,sans-serif;margin:0;line-height:1.05}
 header{background:var(--poster);color:#fff;border-radius:14px;padding:24px 20px 20px;position:relative;overflow:hidden}
 header::after{content:"";position:absolute;left:0;right:0;bottom:0;height:6px;background:linear-gradient(90deg,#c51f2d 50%,#2f6bd6 50%)}
-h1{font-size:clamp(2.8rem,13vw,4.2rem)}fieldset{grid-column:1/-1;border:1px solid var(--line);border-radius:8px;margin:0;padding:6px 10px 10px;display:grid;grid-template-columns:repeat(auto-fit,minmax(90px,1fr));gap:8px}legend{font-size:.85rem;color:var(--soft)}
+h1{font-size:clamp(2.3rem,10.5vw,3.4rem)}fieldset{grid-column:1/-1;border:1px solid var(--line);border-radius:8px;margin:0;padding:6px 10px 10px;display:grid;grid-template-columns:repeat(auto-fit,minmax(90px,1fr));gap:8px}legend{font-size:.85rem;color:var(--soft)}
 .brand{display:flex;align-items:center;gap:14px}.art{width:clamp(110px,34vw,180px);flex:none}
 .flag{float:right;width:60px;height:40px;margin:22px 0 8px 12px;border-radius:5px;box-shadow:0 0 0 1px rgba(255,255,255,.3)}
 .photo{float:right;width:84px;height:84px;object-fit:contain;border-radius:10px;margin:0 0 8px 12px;}
@@ -25,13 +25,13 @@ form{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1
 label{display:grid;gap:3px;font-size:.85rem;color:var(--soft);min-width:0}label input,label select{width:100%;font-size:1rem;color:var(--ink);background:var(--bg)}
 form button{grid-column:1/-1;background:var(--ink);color:var(--card);border:0;padding:12px}button:disabled{opacity:.5}
 section{--corner:var(--red)}section+section{--corner:var(--blue)}
-section>h2{font-size:1.9rem;margin:30px 0 10px;padding-bottom:6px;border-bottom:4px solid var(--corner)}
+section>h2{font-size:1.6rem;margin:30px 0 10px;padding-bottom:6px;border-bottom:4px solid var(--corner)}
 section>p{color:var(--soft);margin:0}
 details.div{margin-bottom:10px}
-.div>summary{font:700 1.3rem "Barlow Condensed","Arial Narrow",sans-serif;background:var(--card);border-radius:10px;padding:11px 14px}
+.div>summary{font:700 1.3rem Switzer,system-ui,sans-serif;background:var(--card);border-radius:10px;padding:11px 14px}
 .div[open]>summary{margin-bottom:8px}
 article{background:var(--card);border-radius:12px;border-left:6px solid var(--corner);padding:14px 16px;margin-bottom:8px;overflow-wrap:anywhere}
-h3{font-size:1.9rem}article p{margin:2px 0}.rank{color:var(--corner);font-weight:600}
+h3{font-size:1.5rem}article p{margin:2px 0}.rank{color:var(--corner);font-weight:600}
 .next{margin-top:10px;padding-top:10px;border-top:1px solid var(--line)}
 article button{margin:12px 8px 0 0;padding:4px 12px;font-size:.9rem;background:transparent;color:var(--soft)}
 
