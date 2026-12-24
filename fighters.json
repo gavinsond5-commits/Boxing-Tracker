@@ -1564,5 +1564,41 @@
   "wba": "",
   "regional": "",
   "photo": "photos/91790b91830f0e65728b44d9280d9284.webp"
+ },
+ "fav-morrell": {
+  "name": "David Morrell",
+  "division": "Light heavyweight",
+  "record": "13-2-0 (10 KOs)",
+  "date": "",
+  "opp": "",
+  "group": "fav",
+  "rank": "",
+  "country": "Cuba",
+  "odds": "",
+  "last5": "W Julio De Jesus Rodriguez, TKO 1, Nov 2026; L Zak Chelli, TKO 10, May 2026; W Imam Khataev, SD, Jul 2025; L David Benavidez, UD, Feb 2025; W Radivoje Kalajdzic, UD, Aug 2024",
+  "belt": "",
+  "tape": "1998-01-18|6'1\"|77 in|Southpaw",
+  "oppTape": "",
+  "wba": "",
+  "regional": "",
+  "photo": ""
+ },
+ "fav-richards": {
+  "name": "Craig Richards",
+  "division": "Light heavyweight",
+  "record": "20-5-1 (13 KOs)",
+  "date": "",
+  "opp": "",
+  "group": "fav",
+  "rank": "",
+  "country": "United Kingdom",
+  "odds": "",
+  "last5": "L Radivoje Kalajdzic, UD, Sep 2026; W Dan Azeez, KO 12, Dec 2025; W Padraig McCrory, KO 8, Mar 2025; L Willy Hutchinson, UD, Jun 2024; W Boris Crighton, TKO 7, Feb 2024",
+  "belt": "",
+  "tape": "1990-04-30|6'1\"|73 in|Orthodox",
+  "oppTape": "",
+  "wba": "",
+  "regional": "",
+  "photo": ""
  }
 }
